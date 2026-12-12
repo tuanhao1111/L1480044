@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Du Lịch Văn Hóa: Phố Cổ Hội An – Di Sản Vượt Thời Gian</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts hỗ trợ tiếng Việt đẹp (Playfair Display & Be Vietnam Pro) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hoian: {
+                            gold: '#E5A93C',       // Vàng nghệ tường cổ Hội An
+                            goldLight: '#FDF6E7',  // Vàng kem nền dịu
+                            goldDark: '#B87D14',   // Vàng đậm nhấn
+                            wood: '#3E2723',       // Nâu gỗ trầm mặc
+                            woodLight: '#5D4037',  // Nâu gỗ ấm
+                            red: '#B71C1C',        // Đỏ đèn lồng truyền thống
+                            redLight: '#D32F2F',   // Đỏ tươi nhấn
+                            teal: '#00695C',       // Xanh ngọc sông Hoài
+                            paper: '#FAF5EB'       // Màu giấy dó cổ
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tùy chỉnh thanh cuộn và hiệu ứng tinh tế */
+        body {
+            background-color: #FAF5EB;
+            color: #3E2723;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        
+        /* Hiệu ứng hoa văn Hội An tinh tế */
+        .bg-hoian-pattern {
+            background-image: radial-gradient(#E5A93C 1px, transparent 1px), radial-gradient(#E5A93C 1px, #FAF5EB 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Hiệu ứng đung đưa đèn lồng */
+        @keyframes swing {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .lantern-swing {
+            transform-origin: top center;
+            animation: swing 4s ease-in-out infinite;
+        }
+
+        /* Hiệu ứng lật thẻ Game */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Hiệu ứng sóng nước sông Hoài cho Video mô phỏng */
+        @keyframes riverFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .river-gradient {
+            background: linear-gradient(-45deg, #1a1110, #3E2723, #004D40, #880E4F);
+            background-size: 400% 400%;
+            animation: riverFlow 12s ease infinite;
+        }
+
+        /* Floating lanterns animation inside video */
+        @keyframes floatUp {
+            0% { transform: translateY(20px) scale(0.9); opacity: 0.4; }
+            50% { transform: translateY(-15px) scale(1.05); opacity: 1; }
+            100% { transform: translateY(20px) scale(0.9); opacity: 0.4; }
+        }
+        .float-lantern {
+            animation: floatUp 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-hoian-gold selection:text-hoian-wood">
+
+    <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-hoian-wood/95 backdrop-blur-md text-hoian-paper border-b-2 border-hoian-gold shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo thương hiệu dự án -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full bg-hoian-red border-2 border-hoian-gold flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <span class="text-hoian-gold font-serif font-bold text-xl">燈</span>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg md:text-xl text-hoian-gold tracking-wide block leading-none">HỘI AN DI SẢN</span>
+                        <span class="text-[11px] text-hoian-goldLight/80 uppercase tracking-widest">Dự Án Thực Hành AI</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex space-x-6 text-sm font-medium">
+                    <a href="#quy-trinh" class="hover:text-hoian-gold transition-colors py-2">Quy Trình 7 Bước</a>
+                    <a href="#lich-trinh" class="hover:text-hoian-gold transition-colors py-2">Lịch Trình 4N3Đ</a>
+                    <a href="#poster-gallery" class="hover:text-hoian-gold transition-colors py-2">Ảnh & Áp Phích AI</a>
+                    <a href="#video-song-ngu" class="hover:text-hoian-gold transition-colors py-2">Video & Phụ Đề</a>
+                    <a href="#mini-game" class="hover:text-hoian-gold transition-colors py-2">Trò Chơi Văn Hóa</a>
+                </nav>
+
+                <!-- Nút Góc Thuyết Trình & Mobile Menu -->
+                <div class="flex items-center space-x-3">
+                    <a href="#thuyet-trinh" class="bg-hoian-red hover:bg-hoian-redLight text-white border border-hoian-gold px-4 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-md transition-all flex items-center gap-2">
+                        <i data-lucide="presentation" class="w-4 h-4 text-hoian-gold"></i>
+                        <span>Thuyết Trình</span>
+                    </a>
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-hoian-gold hover:bg-hoian-woodLight focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-hoian-wood border-t border-hoian-gold/30 px-4 pt-2 pb-4 space-y-2">
+            <a href="#quy-trinh" class="block px-3 py-2 rounded-lg hover:bg-hoian-woodLight text-hoian-goldLight">1. Quy Trình 7 Bước AI</a>
+            <a href="#lich-trinh" class="block px-3 py-2 rounded-lg hover:bg-hoian-woodLight text-hoian-goldLight">2. Văn Hóa & Lịch Trình 4N3Đ</a>
+            <a href="#poster-gallery" class="block px-3 py-2 rounded-lg hover:bg-hoian-woodLight text-hoian-goldLight">3. Hình Ảnh & Áp Phích AI</a>
+            <a href="#video-song-ngu" class="block px-3 py-2 rounded-lg hover:bg-hoian-woodLight text-hoian-goldLight">4. Video Ngắn & Phụ Đề</a>
+            <a href="#mini-game" class="block px-3 py-2 rounded-lg hover:bg-hoian-woodLight text-hoian-goldLight">5. Trò Chơi Giải Mã Di Sản</a>
+            <a href="#thuyet-trinh" class="block px-3 py-2 rounded-lg bg-hoian-red/80 text-white font-semibold">6. Góc Thuyết Trình Trực Tiếp</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <section class="relative overflow-hidden bg-hoian-wood text-hoian-paper py-16 md:py-24 lg:py-32 border-b-4 border-hoian-gold">
+        <!-- Hình nền nghệ thuật phố cổ với lớp phủ ấm áp -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/3E2723/E5A93C?text=Pho+Co+Hoi+An'"
+                 alt="Phố cổ Hội An lung linh đèn lồng" 
+                 class="w-full h-full object-cover opacity-35 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-hoian-wood via-hoian-wood/75 to-hoian-wood/60"></div>
+        </div>
+
+        <!-- Đèn lồng trang trí hai bên -->
+        <div class="hidden md:block absolute top-0 left-10 z-10 lantern-swing">
+            <div class="w-1 h-12 bg-hoian-gold mx-auto"></div>
+            <div class="w-14 h-20 bg-hoian-red rounded-3xl border-2 border-hoian-gold shadow-[0_0_25px_rgba(229,169,60,0.6)] flex items-center justify-center">
+                <span class="font-serif text-hoian-gold font-bold text-lg">福</span>
+            </div>
+            <div class="w-4 h-6 bg-hoian-gold mx-auto rounded-b-lg"></div>
+        </div>
+        <div class="hidden md:block absolute top-0 right-12 z-10 lantern-swing" style="animation-delay: 1.5s;">
+            <div class="w-1 h-16 bg-hoian-gold mx-auto"></div>
+            <div class="w-14 h-20 bg-hoian-goldDark rounded-3xl border-2 border-hoian-goldLight shadow-[0_0_25px_rgba(229,169,60,0.6)] flex items-center justify-center">
+                <span class="font-serif text-hoian-wood font-bold text-lg">安</span>
+            </div>
+            <div class="w-4 h-6 bg-hoian-red mx-auto rounded-b-lg"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-hoian-gold/20 border border-hoian-gold/50 text-hoian-gold text-xs sm:text-sm font-medium mb-6">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Bài Tập Thực Hành Cuối Kỳ • Ứng Dụng AI & Truyền Thông Đa Phương Tiện</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 drop-shadow-md">
+                Du Lịch Văn Hóa:<br>
+                <span class="text-hoian-gold italic">Phố Cổ Hội An – Di Sản Vượt Thời Gian</span>
+            </h1>
+
+            <p class="text-base sm:text-lg md:text-xl text-hoian-goldLight/90 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+                Hành trình trải nghiệm 4 ngày 3 đêm khám phá chiều sâu kiến trúc Đông – Tây giao hòa, nghệ thuật làm đèn lồng thủ công và nhịp sống trầm mặc bên dòng sông Hoài thơ mộng.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#lich-trinh" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-hoian-gold hover:bg-hoian-goldDark text-hoian-wood font-bold text-base shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                    <span>Khám Phá Lịch Trình 4N3Đ</span>
+                </a>
+                <a href="#quy-trinh" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-hoian-woodLight/80 hover:bg-hoian-woodLight text-hoian-gold border border-hoian-gold/60 font-semibold text-base transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                    <span>Xem Quy Trình 7 Bước AI</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. LỘ TRÌNH QUY TRÌNH 7 BƯỚC ==================== -->
+    <section id="quy-trinh" class="py-16 md:py-24 bg-hoian-pattern border-b border-hoian-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-hoian-red font-bold tracking-wider uppercase text-xs sm:text-sm">Phương Pháp Thực Hiện Dự Án</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-hoian-wood mt-2 mb-4">Quy Trình 7 Bước Sáng Tạo Nội Dung Số</h2>
+                <p class="text-hoian-woodLight text-sm sm:text-base">
+                    Nhấp vào từng bước bên dưới để xem chi tiết công cụ AI, kỹ thuật thực hiện và sản phẩm đầu ra tương ứng trong đồ án quảng bá du lịch Hội An.
+                </p>
+            </div>
+
+            <!-- Thanh tiến trình 7 bước tương tác -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-8" id="steps-grid">
+                <!-- Các thẻ bước sẽ được render bằng JS để đảm bảo tính tương tác mượt mà -->
+            </div>
+
+            <!-- Bảng chi tiết bước đang chọn -->
+            <div id="step-detail-panel" class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-hoian-gold shadow-xl transition-all">
+                <!-- Nội dung chi tiết bước cập nhật qua JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. NỘI DUNG VĂN HÓA & LỊCH TRÌNH 4N3Đ ==================== -->
+    <section id="lich-trinh" class="py-16 md:py-24 bg-hoian-paper">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-hoian-red font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">
+                        <i data-lucide="bot" class="w-4 h-4"></i>
+                        <span>Bước 1: Văn Bản Do AI Biên Soạn & Hiệu Đính</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-hoian-wood">Hành Trình Di Sản 4 Ngày 3 Đêm</h2>
+                </div>
+                <p class="text-hoian-woodLight text-sm max-w-md">
+                    Lịch trình được thiết kế cân bằng giữa tham quan kiến trúc cổ, trải nghiệm làng nghề truyền thống và thưởng thức tinh hoa ẩm thực xứ Quảng.
+                </p>
+            </div>
+
+            <!-- Điểm nhấn văn hóa nổi bật (4 thẻ) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                <div class="bg-white rounded-2xl p-5 border border-hoian-gold/40 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-hoian-goldLight text-hoian-red flex items-center justify-center mb-4">
+                        <i data-lucide="landmark" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-hoian-wood mb-2">Chùa Cầu & Hội Quán</h3>
+                    <p class="text-sm text-hoian-woodLight leading-relaxed">
+                        Biểu tượng giao thoa văn hóa Việt – Nhật – Hoa hơn 400 năm tuổi với mái ngói âm dương và chạm khắc gỗ tinh xảo.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-hoian-gold/40 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-hoian-goldLight text-hoian-red flex items-center justify-center mb-4">
+                        <i data-lucide="lamp" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-hoian-wood mb-2">Nghệ Thuật Đèn Lồng</h3>
+                    <p class="text-sm text-hoian-woodLight leading-relaxed">
+                        Tự tay vót tre, bọc lụa Hà Đông và tạo hình chiếc đèn lồng truyền thống dưới sự hướng dẫn của nghệ nhân phố Hội.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-hoian-gold/40 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-hoian-goldLight text-hoian-red flex items-center justify-center mb-4">
+                        <i data-lucide="utensils" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-hoian-wood mb-2">Tinh Hoa Cao Lầu</h3>
+                    <p class="text-sm text-hoian-woodLight leading-relaxed">
+                        Thưởng thức sợi mì vàng ươm ngâm nước tro củi Cù Lao Chàm và nước giếng Bá Lễ trứ danh chỉ có tại Hội An.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-hoian-gold/40 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-hoian-goldLight text-hoian-red flex items-center justify-center mb-4">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-hoian-wood mb-2">Hoa Đăng Sông Hoài</h3>
+                    <p class="text-sm text-hoian-woodLight leading-relaxed">
+                        Ngồi thuyền gỗ xuôi dòng sông Hoài về đêm, thả đèn hoa đăng gửi gắm ước nguyện bình an giữa không gian lung linh.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tabs Lịch trình 4 ngày chi tiết -->
+            <div class="bg-white rounded-3xl border-2 border-hoian-gold/60 shadow-xl overflow-hidden">
+                <!-- Tab Headers -->
+                <div class="grid grid-cols-2 md:grid-cols-4 bg-hoian-wood text-hoian-paper">
+                    <button onclick="switchDay(1)" id="tab-day-1" class="day-tab py-4 px-4 font-serif font-bold text-sm sm:text-base border-b-4 border-hoian-gold bg-hoian-woodLight text-hoian-gold transition-all">
+                        Ngày 1: Dấu Ấn Thương Cảng
+                    </button>
+                    <button onclick="switchDay(2)" id="tab-day-2" class="day-tab py-4 px-4 font-serif font-bold text-sm sm:text-base border-b-4 border-transparent hover:bg-hoian-woodLight/60 transition-all">
+                        Ngày 2: Làng Nghề & Đèn Lồng
+                    </button>
+                    <button onclick="switchDay(3)" id="tab-day-3" class="day-tab py-4 px-4 font-serif font-bold text-sm sm:text-base border-b-4 border-transparent hover:bg-hoian-woodLight/60 transition-all">
+                        Ngày 3: Sông Nước & Ẩm Thực
+                    </button>
+                    <button onclick="switchDay(4)" id="tab-day-4" class="day-tab py-4 px-4 font-serif font-bold text-sm sm:text-base border-b-4 border-transparent hover:bg-hoian-woodLight/60 transition-all">
+                        Ngày 4: Ký Ức Phố Hoài
+                    </button>
+                </div>
+
+                <!-- Tab Content Container -->
+                <div id="day-content" class="p-6 sm:p-10">
+                    <!-- Nội dung lịch trình từng ngày được render qua JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. THƯ VIỆN HÌNH ẢNH AI & ÁP PHÍCH QUẢNG BÁ ==================== -->
+    <section id="poster-gallery" class="py-16 md:py-24 bg-hoian-wood text-hoian-paper border-y-4 border-hoian-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-1.5 text-hoian-gold font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">
+                    <i data-lucide="image" class="w-4 h-4"></i>
+                    <span>Bước 2 & Bước 3: Hình Ảnh AI & Thiết Kế Áp Phích</span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">Bộ Sưu Tập Áp Phích Quảng Bá Di Sản</h2>
+                <p class="text-hoian-goldLight/80 text-sm sm:text-base">
+                    Kết hợp nghệ thuật tạo ảnh bằng AI (Midjourney / DALL-E 3) và bố cục đồ họa truyền thống để truyền tải vẻ đẹp vượt thời gian của Hội An. Nhấp vào từng poster để phóng to.
+                </p>
+            </div>
+
+            <!-- Grid Poster Gallery -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Poster 1 -->
+                <div onclick="openLightbox(0)" class="group cursor-pointer bg-hoian-woodLight rounded-2xl overflow-hidden border-2 border-hoian-gold/50 hover:border-hoian-gold shadow-2xl transition-all transform hover:-translate-y-1">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-hoian-wood">
+                        <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x800/B71C1C/E5A93C?text=Poster+Chua+Cau'"
+                             alt="Poster Chùa Cầu Hội An" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <!-- Lớp thiết kế Typography Poster phủ lên -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/40 p-6 flex flex-col justify-between">
+                            <div class="flex justify-between items-start">
+                                <span class="px-3 py-1 bg-hoian-red text-white text-xs font-bold rounded-full border border-hoian-gold">POSTER #01</span>
+                                <span class="w-9 h-9 rounded-full bg-black/50 text-hoian-gold flex items-center justify-center group-hover:bg-hoian-gold group-hover:text-hoian-wood transition-colors">
+                                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <div class="border-l-4 border-hoian-gold pl-4">
+                                <p class="text-hoian-gold text-xs uppercase tracking-widest mb-1">Di Sản Kiến Trúc</p>
+                                <h3 class="font-serif text-2xl font-bold text-white leading-snug">NHỊP CẦU NỐI NHỮNG THẾ KỶ</h3>
+                                <p class="text-xs text-gray-300 mt-2">Prompt AI: Vintage oil painting style, Japanese Covered Bridge Hoi An at golden hour, warm lantern glow.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Poster 2 -->
+                <div onclick="openLightbox(1)" class="group cursor-pointer bg-hoian-woodLight rounded-2xl overflow-hidden border-2 border-hoian-gold/50 hover:border-hoian-gold shadow-2xl transition-all transform hover:-translate-y-1">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-hoian-wood">
+                        <img src="https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x800/E5A93C/3E2723?text=Poster+Den+Long'"
+                             alt="Poster Đêm Hội Đèn Lồng" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/40 p-6 flex flex-col justify-between">
+                            <div class="flex justify-between items-start">
+                                <span class="px-3 py-1 bg-hoian-gold text-hoian-wood text-xs font-bold rounded-full">POSTER #02</span>
+                                <span class="w-9 h-9 rounded-full bg-black/50 text-hoian-gold flex items-center justify-center group-hover:bg-hoian-gold group-hover:text-hoian-wood transition-colors">
+                                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <div class="border-l-4 border-hoian-red pl-4">
+                                <p class="text-hoian-gold text-xs uppercase tracking-widest mb-1">Lễ Hội Ánh Sáng</p>
+                                <h3 class="font-serif text-2xl font-bold text-white leading-snug">ĐÊM RẰM PHỐ HOÀI LUNG LINH</h3>
+                                <p class="text-xs text-gray-300 mt-2">Prompt AI: Cinematic photography, glowing silk lanterns floating over Hoai river, magical night festival.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Poster 3 -->
+                <div onclick="openLightbox(2)" class="group cursor-pointer bg-hoian-woodLight rounded-2xl overflow-hidden border-2 border-hoian-gold/50 hover:border-hoian-gold shadow-2xl transition-all transform hover:-translate-y-1">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-hoian-wood">
+                        <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x800/00695C/FAF5EB?text=Poster+Am+Thuc'"
+                             alt="Poster Ẩm Thực Hội An" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/40 p-6 flex flex-col justify-between">
+                            <div class="flex justify-between items-start">
+                                <span class="px-3 py-1 bg-hoian-teal text-white text-xs font-bold rounded-full border border-hoian-gold">POSTER #03</span>
+                                <span class="w-9 h-9 rounded-full bg-black/50 text-hoian-gold flex items-center justify-center group-hover:bg-hoian-gold group-hover:text-hoian-wood transition-colors">
+                                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <div class="border-l-4 border-hoian-gold pl-4">
+                                <p class="text-hoian-gold text-xs uppercase tracking-widest mb-1">Tinh Hoa Ẩm Thực</p>
+                                <h3 class="font-serif text-2xl font-bold text-white leading-snug">HƯƠNG VỊ TRĂM NĂM XỨ QUẢNG</h3>
+                                <p class="text-xs text-gray-300 mt-2">Prompt AI: Editorial food photography, traditional Cao Lau noodles in antique ceramic bowl, rustic wooden table.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. KHU VỰC VIDEO NGẮN & PHỤ ĐỀ SONG NGỮ ==================== -->
+    <section id="video-song-ngu" class="py-16 md:py-24 bg-hoian-paper border-b border-hoian-gold/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-1.5 text-hoian-red font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">
+                    <i data-lucide="video" class="w-4 h-4"></i>
+                    <span>Bước 4: Tích Hợp Video Ngắn & Phụ Đề Song Ngữ</span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-hoian-wood mb-4">Thước Phim Ngắn: "Một Đêm Thả Hoa Đăng"</h2>
+                <p class="text-hoian-woodLight text-sm sm:text-base">
+                    Trình phát mô phỏng video quảng bá ngắn (30 giây) tích hợp phụ đề đồng bộ thời gian thực (Việt – Anh – Trung) phục vụ truyền thông du lịch quốc tế.
+                </p>
+            </div>
+
+            <!-- Khung trình phát Video tương tác -->
+            <div class="bg-hoian-wood rounded-3xl p-4 sm:p-6 shadow-2xl border-2 border-hoian-gold">
+                <!-- Màn hình Video mô phỏng -->
+                <div class="relative aspect-video rounded-2xl overflow-hidden river-gradient flex flex-col justify-between p-6 sm:p-10 text-white select-none">
+                    <!-- Hình nền chuyển động nhẹ -->
+                    <img id="video-bg-img" src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1400&q=80" 
+                         onerror="this.style.display='none'"
+                         alt="Cảnh đêm Hội An" 
+                         class="absolute inset-0 w-full h-full object-cover opacity-40 transition-transform duration-1000 scale-100">
+                    
+                    <!-- Hiệu ứng hoa đăng trôi nổi -->
+                    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                        <div class="float-lantern absolute bottom-16 left-[15%] w-6 h-6 bg-hoian-gold rounded-full blur-[2px] shadow-[0_0_20px_#E5A93C]"></div>
+                        <div class="float-lantern absolute bottom-24 left-[45%] w-8 h-8 bg-hoian-redLight rounded-full blur-[1px] shadow-[0_0_25px_#FF5252]" style="animation-delay: 2s;"></div>
+                        <div class="float-lantern absolute bottom-14 right-[20%] w-7 h-7 bg-hoian-goldLight rounded-full blur-[2px] shadow-[0_0_20px_#FDF6E7]" style="animation-delay: 3.5s;"></div>
+                    </div>
+
+                    <!-- Top Bar trong Video -->
+                    <div class="relative z-10 flex justify-between items-center">
+                        <div class="flex items-center gap-2 bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/20">
+                            <span id="rec-dot" class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                            <span class="text-xs font-medium tracking-wider">AI PROMO REEL • 1080P</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeSubLang('vi-en')" id="lang-vi-en" class="px-3 py-1 rounded-full text-xs font-bold bg-hoian-gold text-hoian-wood transition-all">Việt - Anh</button>
+                            <button onclick="changeSubLang('vi-zh')" id="lang-vi-zh" class="px-3 py-1 rounded-full text-xs font-bold bg-black/50 text-white hover:bg-black/70 transition-all">Việt - Trung</button>
+                        </div>
+                    </div>
+
+                    <!-- Khu vực Phụ đề Đồng bộ Thời gian thực -->
+                    <div id="subtitle-box" class="relative z-10 max-w-2xl mx-auto text-center bg-black/70 backdrop-blur-md px-6 py-4 rounded-2xl border border-hoian-gold/40 shadow-lg transition-all">
+                        <p id="sub-primary" class="text-base sm:text-xl font-semibold text-hoian-gold leading-snug">
+                            Chào mừng bạn đến với Phố cổ Hội An – nơi thời gian lắng đọng.
+                        </p>
+                        <p id="sub-secondary" class="text-xs sm:text-sm text-gray-200 mt-1 italic">
+                            Welcome to Hoi An Ancient Town – where time stands still.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Thanh điều khiển Video & Phụ đề -->
+                <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-hoian-paper px-2">
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <button id="video-play-btn" onclick="toggleVideo()" class="w-11 h-11 rounded-full bg-hoian-gold hover:bg-hoian-goldDark text-hoian-wood flex items-center justify-center shadow-md transition-transform active:scale-95">
+                            <i id="play-icon" data-lucide="play" class="w-5 h-5 fill-current"></i>
+                        </button>
+                        <button onclick="resetVideo()" class="p-2.5 rounded-full bg-hoian-woodLight hover:bg-hoian-woodLight/80 text-hoian-gold transition-colors" title="Phát lại từ đầu">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                        <span id="video-timer" class="text-xs font-mono text-hoian-goldLight">00:00 / 00:30</span>
+                    </div>
+
+                    <!-- Thanh tiến trình -->
+                    <div class="w-full sm:flex-1 bg-hoian-woodLight h-2.5 rounded-full overflow-hidden cursor-pointer" onclick="seekVideo(event)">
+                        <div id="video-progress" class="bg-hoian-gold h-full w-0 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Nút Bật/Tắt Phụ đề -->
+                    <button id="toggle-sub-btn" onclick="toggleSubtitles()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-hoian-red hover:bg-hoian-redLight text-white text-xs font-semibold flex items-center justify-center gap-2 border border-hoian-gold/50 transition-all">
+                        <i data-lucide="subtitles" class="w-4 h-4 text-hoian-gold"></i>
+                        <span id="sub-btn-text">Phụ Đề: BẬT</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. TRÒ CHƠI QUẢNG BÁ TƯƠNG TÁC (MINI-GAME) ==================== -->
+    <section id="mini-game" class="py-16 md:py-24 bg-hoian-pattern border-b border-hoian-gold/30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <div class="inline-flex items-center gap-1.5 text-hoian-red font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">
+                    <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+                    <span>Bước 6: Thiết Kế Trò Chơi Quảng Bá Tương Tác</span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-hoian-wood mb-3">Mini-Game: Giải Mã Di Sản Hội An</h2>
+                <p class="text-hoian-woodLight text-sm sm:text-base">
+                    Tìm và ghép đôi 6 cặp biểu tượng văn hóa đặc trưng của Hội An trong ít lượt lật nhất để nhận huy hiệu "Đại Sứ Di Sản Phố Hội"!
+                </p>
+            </div>
+
+            <!-- Bảng điều khiển điểm số Game -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-hoian-gold shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-hoian-gold/30">
+                    <div class="flex items-center gap-6">
+                        <div class="bg-hoian-goldLight px-4 py-2 rounded-xl border border-hoian-gold/50">
+                            <span class="text-xs text-hoian-woodLight block">Điểm số</span>
+                            <span id="game-score" class="font-serif font-bold text-xl text-hoian-red">0</span>
+                        </div>
+                        <div class="bg-hoian-goldLight px-4 py-2 rounded-xl border border-hoian-gold/50">
+                            <span class="text-xs text-hoian-woodLight block">Số lượt lật</span>
+                            <span id="game-moves" class="font-serif font-bold text-xl text-hoian-wood">0</span>
+                        </div>
+                        <div class="bg-hoian-goldLight px-4 py-2 rounded-xl border border-hoian-gold/50">
+                            <span class="text-xs text-hoian-woodLight block">Đã ghép</span>
+                            <span id="game-matches" class="font-serif font-bold text-xl text-hoian-teal">0 / 6</span>
+                        </div>
+                    </div>
+
+                    <button onclick="initMemoryGame()" class="px-5 py-2.5 rounded-xl bg-hoian-wood hover:bg-hoian-woodLight text-hoian-gold font-semibold text-sm flex items-center gap-2 shadow-md transition-all">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>Chơi Lại</span>
+                    </button>
+                </div>
+
+                <!-- Lưới thẻ bài 4x3 -->
+                <div id="game-board" class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto">
+                    <!-- Thẻ bài sẽ được tạo bằng JavaScript -->
+                </div>
+
+                <!-- Khu vực thông báo chiến thắng (ẩn mặc định) -->
+                <div id="game-win-banner" class="hidden mt-8 p-6 rounded-2xl bg-gradient-to-r from-hoian-red to-hoian-wood text-white text-center border-2 border-hoian-gold shadow-lg">
+                    <div class="w-14 h-14 rounded-full bg-hoian-gold text-hoian-wood flex items-center justify-center mx-auto mb-3 shadow-md">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-hoian-gold mb-2">Chúc Mừng! Bạn Đã Giải Mã Toàn Bộ Di Sản!</h3>
+                    <p id="game-win-summary" class="text-sm text-hoian-goldLight mb-4">
+                        Bạn hoàn thành xuất sắc với 120 điểm!
+                    </p>
+                    <button onclick="initMemoryGame()" class="px-6 py-2.5 rounded-full bg-hoian-gold text-hoian-wood font-bold text-sm hover:bg-hoian-goldLight transition-colors">
+                        Thử Thách Lại Để Đạt Điểm Cao Hơn
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. GÓC THUYẾT TRÌNH TRỰC TIẾP (PRESENTATION SLIDE DECK) ==================== -->
+    <section id="thuyet-trinh" class="py-16 md:py-24 bg-hoian-wood text-hoian-paper">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-hoian-gold font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">
+                        <i data-lucide="presentation" class="w-4 h-4"></i>
+                        <span>Bước 7: Trình Chiếu & Báo Cáo Đồ Án Cuối Kỳ</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Góc Thuyết Trình Trực Tiếp</h2>
+                </div>
+                <div class="flex items-center gap-2 text-xs sm:text-sm text-hoian-goldLight/80">
+                    <i data-lucide="keyboard" class="w-4 h-4 text-hoian-gold"></i>
+                    <span>Mẹo: Có thể bấm nút hoặc dùng phím mũi tên Trái / Phải để chuyển Slide</span>
+                </div>
+            </div>
+
+            <!-- Khung Slide Thuyết Trình -->
+            <div class="bg-hoian-paper text-hoian-wood rounded-3xl border-4 border-hoian-gold shadow-2xl overflow-hidden">
+                <!-- Thanh tiêu đề Slide -->
+                <div class="bg-hoian-woodLight text-hoian-gold px-6 py-3 flex justify-between items-center text-xs sm:text-sm border-b border-hoian-gold/40">
+                    <span class="font-semibold tracking-wide">BÁO CÁO DỰ ÁN: DU LỊCH VĂN HÓA PHỐ CỔ HỘI AN</span>
+                    <span id="slide-counter" class="font-mono bg-hoian-wood px-3 py-1 rounded-full border border-hoian-gold/50">Slide 1 / 6</span>
+                </div>
+
+                <!-- Nội dung Slide hiện tại -->
+                <div id="slide-content" class="p-6 sm:p-12 min-h-[380px] sm:min-h-[420px] flex flex-col justify-center">
+                    <!-- Nội dung slide render bằng JS -->
+                </div>
+
+                <!-- Thanh điều hướng Slide -->
+                <div class="bg-hoian-goldLight px-6 py-4 border-t border-hoian-gold/40 flex items-center justify-between">
+                    <button onclick="prevSlide()" class="px-4 py-2.5 rounded-xl bg-hoian-wood hover:bg-hoian-woodLight text-hoian-gold font-semibold text-sm flex items-center gap-2 transition-all">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        <span>Slide Trước</span>
+                    </button>
+
+                    <!-- Dấu chấm chỉ báo Slide -->
+                    <div id="slide-dots" class="flex items-center gap-2">
+                        <!-- Render dots via JS -->
+                    </div>
+
+                    <button onclick="nextSlide()" class="px-4 py-2.5 rounded-xl bg-hoian-red hover:bg-hoian-redLight text-white font-semibold text-sm flex items-center gap-2 shadow-md transition-all">
+                        <span>Slide Tiếp Theo</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-[#231513] text-hoian-goldLight/80 py-10 border-t border-hoian-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            <div>
+                <h3 class="font-serif font-bold text-lg text-hoian-gold">Phố Cổ Hội An – Di Sản Vượt Thời Gian</h3>
+                <p class="text-xs sm:text-sm mt-1">Sản phẩm Bài tập thực hành cuối kỳ • Quy trình 7 bước ứng dụng AI trong truyền thông du lịch văn hóa.</p>
+            </div>
+            <div class="text-xs text-hoian-goldLight/60">
+                Thiết kế & Lập trình tích hợp đa phương tiện • Phiên bản trình diễn học thuật
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LIGHTBOX MODAL XEM POSTER PHÓNG TO ==================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="relative max-w-3xl w-full bg-hoian-wood rounded-3xl border-2 border-hoian-gold overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-hoian-red text-white hover:bg-hoian-redLight flex items-center justify-center shadow-lg">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="bg-black flex items-center justify-center">
+                    <img id="lb-img" src="" alt="Poster phóng to" class="max-h-[70vh] w-full object-cover">
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between text-hoian-paper">
+                    <div>
+                        <span id="lb-tag" class="px-3 py-1 rounded-full bg-hoian-gold text-hoian-wood text-xs font-bold">POSTER #01</span>
+                        <h3 id="lb-title" class="font-serif text-2xl font-bold text-hoian-gold mt-4 mb-3">Tiêu đề Poster</h3>
+                        <p id="lb-desc" class="text-sm text-hoian-goldLight/90 leading-relaxed mb-6">Mô tả chi tiết ý tưởng thiết kế.</p>
+                        <div class="bg-hoian-woodLight p-4 rounded-xl border border-hoian-gold/30">
+                            <span class="text-xs font-bold text-hoian-gold uppercase block mb-1">Câu lệnh AI (Prompt) sử dụng:</span>
+                            <p id="lb-prompt" class="text-xs font-mono text-gray-300 italic"></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-hoian-gold/20 flex justify-between items-center text-xs text-hoian-goldLight/70">
+                        <span>Kích thước chuẩn in ấn: A3 (300 DPI)</span>
+                        <span>Công cụ: AI Art + Typography</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT XỬ LÝ TƯƠNG TÁC ==================== -->
+    <script>
+        // Khởi tạo icons Lucide
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // -------------------- 1. DỮ LIỆU & LOGIC QUY TRÌNH 7 BƯỚC --------------------
+        const sevenStepsData = [
+            {
+                step: 1,
+                shortTitle: "Văn bản AI",
+                fullTitle: "Bước 1: Sáng Tạo Văn Bản & Kịch Bản Bằng AI",
+                icon: "file-text",
+                tools: "ChatGPT / Gemini / Claude",
+                desc: "Sử dụng AI để nghiên cứu chiều sâu lịch sử thương cảng Hội An, xây dựng lịch trình du lịch văn hóa 4 ngày 3 đêm chuẩn xác, giàu cảm xúc và tối ưu hóa ngôn ngữ quảng bá.",
+                output: "Bài viết giới thiệu di sản, lịch trình chi tiết 4N3Đ và kịch bản lời bình video."
+            },
+            {
+                step: 2,
+                shortTitle: "Hình ảnh AI",
+                fullTitle: "Bước 2: Tạo Hình Ảnh Nghệ Thuật Bằng AI",
+                icon: "sparkles",
+                tools: "Midjourney / DALL-E 3 / Leonardo AI",
+                desc: "Thiết kế bộ tư liệu hình ảnh tái hiện vẻ đẹp cổ kính của Chùa Cầu, phố đèn lồng đêm rằm và ẩm thực Cao lầu dưới nhiều góc nhìn nghệ thuật (tranh sơn dầu, nhiếp ảnh điện ảnh).",
+                output: "Bộ sưu tập hình ảnh chất lượng cao phục vụ thiết kế poster và minh họa website."
+            },
+            {
+                step: 3,
+                shortTitle: "Thiết kế Áp phích",
+                fullTitle: "Bước 3: Thiết Kế Áp Phích (Poster) Quảng Bá",
+                icon: "layout",
+                tools: "Canva Pro / Adobe Illustrator / Photoshop",
+                desc: "Kết hợp hình ảnh AI với nghệ thuật sắp đặt chữ (Typography) mang âm hưởng cổ điển, sử dụng bảng màu đặc trưng vàng nghệ – nâu gỗ – đỏ đèn lồng.",
+                output: "3 mẫu Poster quảng bá theo chủ đề: Kiến trúc, Lễ hội đèn lồng và Ẩm thực."
+            },
+            {
+                step: 4,
+                shortTitle: "Video & Phụ đề",
+                fullTitle: "Bước 4: Sản Xuất Video Ngắn & Phụ Đề Song Ngữ",
+                icon: "film",
+                tools: "CapCut / Runway Gen-2 / ElevenLabs",
+                desc: "Biên tập video ngắn nhịp điệu chậm rãi, lồng ghép âm thanh sóng nước sông Hoài và tạo phụ đề đồng bộ song ngữ (Việt – Anh – Trung) để tiếp cận du khách quốc tế.",
+                output: "Video quảng bá 30 giây tích hợp trình bật/tắt phụ đề thời gian thực."
+            },
+            {
+                step: 5,
+                shortTitle: "Thiết kế Website",
+                fullTitle: "Bước 5: Thiết Kế & Lập Trình Website Tương Tác",
+                icon: "globe",
+                tools: "HTML5 / Tailwind CSS / JavaScript",
+                desc: "Tích hợp toàn bộ nội dung văn bản, hình ảnh, áp phích, video và trò chơi vào một nền tảng web duy nhất, tối ưu trải nghiệm người dùng trên cả điện thoại và máy tính.",
+                output: "Trang web hoàn chỉnh: 'Phố Cổ Hội An – Di Sản Vượt Thời Gian'."
+            },
+            {
+                step: 6,
+                shortTitle: "Trò chơi quảng bá",
+                fullTitle: "Bước 6: Thiết Kế Trò Chơi Quảng Bá Văn Hóa",
+                icon: "gamepad-2",
+                tools: "JavaScript Interactive Logic",
+                desc: "Xây dựng mini-game lật thẻ ghi nhớ biểu tượng di sản Hội An nhằm tăng thời gian tương tác của người xem và giúp du khách ghi nhớ tự nhiên các nét văn hóa đặc trưng.",
+                output: "Trò chơi 'Giải Mã Di Sản Hội An' có hệ thống tính điểm và huy hiệu."
+            },
+            {
+                step: 7,
+                shortTitle: "Thuyết trình",
+                fullTitle: "Bước 7: Thuyết Trình & Bảo Vệ Dự Án Cuối Kỳ",
+                icon: "presentation",
+                tools: "Web Slide Deck Tích Hợp Trực Tiếp",
+                desc: "Tổng hợp quy trình thực hiện, minh chứng hiệu quả ứng dụng AI và trình bày trực tiếp trước giảng viên cùng hội đồng sinh viên ngay trên giao diện website.",
+                output: "Bộ Slide thuyết trình 6 trang tích hợp sẵn ở cuối trang web."
+            }
+        ];
+
+        let activeStep = 1;
+
+        function renderSteps() {
+            const grid = document.getElementById('steps-grid');
+            grid.innerHTML = sevenStepsData.map(item => {
+                const isActive = item.step === activeStep;
+                return `
+                    <button onclick="selectStep(${item.step})" 
+                            class="p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col justify-between ${
+                                isActive 
+                                ? 'bg-hoian-wood text-white border-hoian-gold shadow-lg scale-[1.03]' 
+                                : 'bg-white text-hoian-wood border-hoian-gold/40 hover:border-hoian-gold hover:bg-hoian-goldLight/60'
+                            }">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-hoian-gold text-hoian-wood' : 'bg-hoian-goldLight text-hoian-red'}">
+                                Bước ${item.step}
+                            </span>
+                            <i data-lucide="${item.icon}" class="w-4 h-4 ${isActive ? 'text-hoian-gold' : 'text-hoian-woodLight'}"></i>
+                        </div>
+                        <span class="font-serif font-bold text-sm leading-tight">${item.shortTitle}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const current = sevenStepsData.find(s => s.step === activeStep);
+            const panel = document.getElementById('step-detail-panel');
+            panel.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-3 flex-1">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hoian-red text-white text-xs font-bold">
+                            <span>GIAI ĐOẠN ${current.step} / 7</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-hoian-wood">${current.fullTitle}</h3>
+                        <p class="text-hoian-woodLight text-sm sm:text-base leading-relaxed">${current.desc}</p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <div class="bg-hoian-goldLight px-4 py-2 rounded-xl border border-hoian-gold/50 text-xs sm:text-sm">
+                                <strong class="text-hoian-wood">Công cụ AI:</strong> <span class="text-hoian-red font-semibold">${current.tools}</span>
+                            </div>
+                            <div class="bg-hoian-goldLight px-4 py-2 rounded-xl border border-hoian-gold/50 text-xs sm:text-sm">
+                                <strong class="text-hoian-wood">Sản phẩm đầu ra:</strong> <span class="text-hoian-woodLight">${current.output}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-hoian-wood text-hoian-gold flex items-center justify-center shrink-0 mx-auto md:mx-0 border-2 border-hoian-gold shadow-inner">
+                        <i data-lucide="${current.icon}" class="w-10 h-10 sm:w-12 sm:h-12"></i>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function selectStep(stepNum) {
+            activeStep = stepNum;
+            renderSteps();
+        }
+
+        // -------------------- 2. DỮ LIỆU & LOGIC LỊCH TRÌNH 4 NGÀY 3 ĐÊM --------------------
+        const itineraryData = {
+            1: {
+                title: "Ngày 1: Dấu Ấn Thương Cảng Quốc Tế Faifo",
+                subtitle: "Khám phá không gian kiến trúc di sản và vẻ đẹp trầm mặc bên dòng sông Hoài",
+                activities: [
+                    { time: "08:30", title: "Tham quan Chùa Cầu (Lai Viễn Kiều)", desc: "Chiêm ngưỡng công trình kiến trúc biểu tượng kết nối hai khu phố Nhật – Hoa từ thế kỷ XVII." },
+                    { time: "10:30", title: "Khám phá Hội quán Phúc Kiến & Nhà cổ Tấn Ký", desc: "Tìm hiểu nghệ thuật chạm khắc gỗ tinh xảo và tín ngưỡng thờ Thiên Hậu Thánh Mẫu của cộng đồng người Hoa." },
+                    { time: "12:30", title: "Thưởng thức bữa trưa đặc sản Cao Lầu & Hoành thánh", desc: "Trải nghiệm hương vị ẩm thực trứ danh tại không gian nhà cổ rêu phong giữa lòng phố Hội." },
+                    { time: "19:30", title: "Dạo phố đêm & Thả hoa đăng trên sông Hoài", desc: "Ngồi thuyền gỗ ngắm toàn cảnh phố cổ lung linh ánh đèn lồng và gửi gắm lời chúc bình an theo dòng nước." }
+                ]
+            },
+            2: {
+                title: "Ngày 2: Hồn Cốt Làng Nghề & Nghệ Thuật Đèn Lồng",
+                subtitle: "Hóa thân thành nghệ nhân thủ công và tìm hiểu văn hóa làng nghề truyền thống",
+                activities: [
+                    { time: "08:00", title: "Khám phá Làng gốm Thanh Hà 500 năm tuổi", desc: "Tự tay xoay bàn gốm đất nung dưới sự hướng dẫn của các nghệ nhân cao niên bên bờ sông Thu Bồn." },
+                    { time: "14:00", title: "Workshop Làm Đèn Lồng Thủ Công Hội An", desc: "Học cách uốn khung tre già, căng vải lụa tơ tằm và mang về chiếc đèn lồng do chính tay mình hoàn thiện." },
+                    { time: "17:00", title: "Thưởng trà chiều tại sân thượng quán cổ", desc: "Ngắm hoàng hôn buông xuống những mái ngói âm dương nhấp nhô nhuộm màu vàng nghệ." },
+                    { time: "20:00", title: "Trải nghiệm hát Bài Chòi dân gian", desc: "Hòa mình vào không khí rộn ràng của di sản văn hóa phi vật thể đại diện của nhân loại ngay tại bùng binh An Hội." }
+                ]
+            },
+            3: {
+                title: "Ngày 3: Sinh Thái Rừng Dừa & Tinh Hoa Ẩm Thực Xứ Quảng",
+                subtitle: "Giao hòa cùng thiên nhiên sông nước Cẩm Thanh và học nấu món ăn truyền thống",
+                activities: [
+                    { time: "08:30", title: "Trải nghiệm thuyền thúng Rừng dừa Bảy Mẫu", desc: "Len lỏi qua những rặng dừa nước xanh mát và thưởng thức màn múa thúng điêu luyện của ngư dân địa phương." },
+                    { time: "11:00", title: "Lớp học nấu ăn tại Làng rau Trà Quế", desc: "Tự tay hái rau thơm hữu cơ tưới bằng rong sông Cổ Cò và chế biến món Bánh xèo, Tam hữu chuẩn vị." },
+                    { time: "16:30", title: "Đạp xe qua những cánh đồng lúa Cẩm Châu", desc: "Tận hưởng làn gió mát lành vùng quê yên bình nối liền phố cổ với biển An Bàng." },
+                    { time: "19:30", title: "Thưởng thức show thực cảnh 'Ký Ức Hội An'", desc: "Chiêm ngưỡng sân khấu nghệ thuật ngoài trời tái hiện 400 năm thăng trầm của thương cảng Hội An." }
+                ]
+            },
+            4: {
+                title: "Ngày 4: Bình Minh Phố Cổ & Lưu Giữ Ký Ức",
+                subtitle: "Cảm nhận một Hội An tĩnh lặng buổi sớm mai trước khi khép lại hành trình",
+                activities: [
+                    { time: "06:00", title: "Dạo bộ đón bình minh trên phố Trần Phú", desc: "Khoảnh khắc yên bình nhất trong ngày khi ánh nắng sớm chiếu lên những bức tường vàng cổ kính." },
+                    { time: "07:30", title: "Thưởng thức Bánh mì Phượng & Cà phê muối", desc: "Bữa sáng đậm chất Hội An tại góc phố nhỏ nhộn nhịp nhịp sống đời thường." },
+                    { time: "09:30", title: "Mua sắm quà lưu niệm thủ công & Tơ lụa", desc: "Chọn mua đèn lồng gấp gọn, bánh đậu xanh nướng và các sản phẩm lụa tơ tằm làm quà." },
+                    { time: "11:30", title: "Tổng kết hành trình & Chia tay Phố Hội", desc: "Khép lại chuyến du lịch văn hóa 4 ngày 3 đêm đầy ắp kỷ niệm và tư liệu nghệ thuật." }
+                ]
+            }
+        };
+
+        function switchDay(dayNum) {
+            // Cập nhật trạng thái nút Tab
+            document.querySelectorAll('.day-tab').forEach((btn, idx) => {
+                if (idx + 1 === dayNum) {
+                    btn.classList.add('border-hoian-gold', 'bg-hoian-woodLight', 'text-hoian-gold');
+                    btn.classList.remove('border-transparent');
+                } else {
+                    btn.classList.remove('border-hoian-gold', 'bg-hoian-woodLight', 'text-hoian-gold');
+                    btn.classList.add('border-transparent');
+                }
+            });
+
+            const data = itineraryData[dayNum];
+            const container = document.getElementById('day-content');
+            container.innerHTML = `
+                <div class="mb-8 border-b border-hoian-gold/30 pb-4">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-hoian-wood">${data.title}</h3>
+                    <p class="text-hoian-red font-medium text-sm sm:text-base mt-1">${data.subtitle}</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    ${data.activities.map(act => `
+                        <div class="flex gap-4 p-4 rounded-2xl bg-hoian-goldLight/60 border border-hoian-gold/40">
+                            <div class="px-3 py-1.5 h-fit rounded-lg bg-hoian-wood text-hoian-gold font-mono font-bold text-xs sm:text-sm shrink-0">
+                                ${act.time}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-hoian-wood text-base mb-1">${act.title}</h4>
+                                <p class="text-sm text-hoian-woodLight leading-relaxed">${act.desc}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // -------------------- 3. LIGHTBOX POSTER GALLERY --------------------
+        const postersData = [
+            {
+                tag: "POSTER #01 • KIẾN TRÚC DI SẢN",
+                title: "NHỊP CẦU NỐI NHỮNG THẾ KỶ",
+                desc: "Poster tôn vinh vẻ đẹp giao thoa kiến trúc Nhật – Việt – Hoa tại Chùa Cầu Hội An. Bố cục sử dụng khung viền cổ điển cùng ánh sáng hoàng hôn ấm áp gợi cảm giác hoài niệm.",
+                prompt: "Vintage oil painting style poster of Japanese Covered Bridge in Hoi An at golden hour, warm lantern reflections on water, intricate wooden roof details, rich ochre and crimson palette, 8k resolution.",
+                img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1000&q=85"
+            },
+            {
+                tag: "POSTER #02 • LỄ HỘI ÁNH SÁNG",
+                title: "ĐÊM RẰM PHỐ HOÀI LUNG LINH",
+                desc: "Tái hiện không gian huyền ảo của đêm hội đèn lồng vào ngày 14 Âm lịch hàng tháng, khi toàn bộ phố cổ tắt đèn điện để nhường chỗ cho ánh sáng ấm áp từ hàng ngàn chiếc đèn lồng lụa.",
+                prompt: "Cinematic travel poster, glowing colorful silk lanterns hanging across ancient yellow streets in Hoi An at night, people releasing paper flower lanterns on Hoai river, dreamy atmosphere.",
+                img: "https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=1000&q=85"
+            },
+            {
+                tag: "POSTER #03 • TINH HOA ẨM THỰC",
+                title: "HƯƠNG VỊ TRĂM NĂM XỨ QUẢNG",
+                desc: "Quảng bá văn hóa ẩm thực Hội An thông qua món Cao lầu truyền thống – biểu tượng của sự chắt lọc tinh hoa đất trời với nước giếng Bá Lễ và tro củi Cù Lao Chàm.",
+                prompt: "Editorial culinary poster photography, traditional Vietnamese Cao Lau noodles served in antique blue ceramic bowl, fresh Tra Que herbs, rustic dark wood table, warm moody lighting.",
+                img: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1000&q=85"
+            }
+        ];
+
+        function openLightbox(index) {
+            const p = postersData[index];
+            document.getElementById('lb-tag').textContent = p.tag;
+            document.getElementById('lb-title').textContent = p.title;
+            document.getElementById('lb-desc').textContent = p.desc;
+            document.getElementById('lb-prompt').textContent = p.prompt;
+            document.getElementById('lb-img').src = p.img;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // -------------------- 4. TRÌNH PHÁT VIDEO NGẮN & PHỤ ĐỀ SONG NGỮ --------------------
+        const subtitlesTimeline = [
+            {
+                start: 0, end: 6,
+                vi: "Chào mừng bạn đến với Phố cổ Hội An – nơi thời gian lắng đọng.",
+                en: "Welcome to Hoi An Ancient Town – where time stands still.",
+                zh: "欢迎来到会安古镇——时光沉淀的地方。"
+            },
+            {
+                start: 6, end: 12,
+                vi: "Những bức tường vàng nghệ rêu phong kể câu chuyện thương cảng 400 năm.",
+                en: "Moss-covered ochre walls tell the story of a 400-year-old trading port.",
+                zh: "长满青苔的姜黄色老墙，诉说着四百年古商埠的往事。"
+            },
+            {
+                start: 12, end: 18,
+                vi: "Khi hoàng hôn buông xuống, hàng ngàn chiếc đèn lồng lụa thắp sáng dòng sông Hoài.",
+                en: "As dusk falls, thousands of silk lanterns illuminate the Hoai River.",
+                zh: "当夜幕降临，成千上万盏丝绸灯笼点亮了怀江。"
+            },
+            {
+                start: 18, end: 24,
+                vi: "Thả một ngọn hoa đăng, gửi gắm ước nguyện bình an cho người thương yêu.",
+                en: "Release a flower lantern and send wishes of peace to your loved ones.",
+                zh: "放一盏水灯，为挚爱之人寄托平安的祝愿。"
+            },
+            {
+                start: 24, end: 31,
+                vi: "Hội An – Di sản vượt thời gian đang chờ bước chân bạn khám phá!",
+                en: "Hoi An – A timeless heritage awaiting your footsteps to explore!",
+                zh: "会安——跨越时光的文化遗产，正等待您的脚步去探索！"
+            }
+        ];
+
+        let videoTime = 0;
+        const videoDuration = 30;
+        let isPlaying = false;
+        let videoInterval = null;
+        let currentSubLang = 'vi-en'; // 'vi-en' hoặc 'vi-zh'
+        let subtitlesEnabled = true;
+
+        function updateVideoUI() {
+            // Cập nhật đồng hồ và thanh tiến trình
+            const formattedSec = String(videoTime).padStart(2, '0');
+            document.getElementById('video-timer').textContent = `00:${formattedSec} / 00:30`;
+            document.getElementById('video-progress').style.width = `${(videoTime / videoDuration) * 100}%`;
+
+            // Hiệu ứng zoom nhẹ hình nền theo thời gian
+            const bgImg = document.getElementById('video-bg-img');
+            if (bgImg) {
+                const scale = 1 + (videoTime / videoDuration) * 0.15;
+                bgImg.style.transform = `scale(${scale})`;
+            }
+
+            // Tìm phụ đề phù hợp mốc thời gian
+            const currentCue = subtitlesTimeline.find(s => videoTime >= s.start && videoTime < s.end) || subtitlesTimeline[0];
+            document.getElementById('sub-primary').textContent = currentCue.vi;
+            document.getElementById('sub-secondary').textContent = currentSubLang === 'vi-en' ? currentCue.en : currentCue.zh;
+        }
+
+        function toggleVideo() {
+            const playIcon = document.getElementById('play-icon');
+            if (isPlaying) {
+                clearInterval(videoInterval);
+                isPlaying = false;
+                playIcon.setAttribute('data-lucide', 'play');
+            } else {
+                if (videoTime >= videoDuration) videoTime = 0;
+                isPlaying = true;
+                playIcon.setAttribute('data-lucide', 'pause');
+                videoInterval = setInterval(() => {
+                    videoTime++;
+                    if (videoTime >= videoDuration) {
+                        videoTime = videoDuration;
+                        toggleVideo(); // Dừng khi hết 30s
+                    }
+                    updateVideoUI();
+                }, 1000);
+            }
+            lucide.createIcons();
+        }
+
+        function resetVideo() {
+            if (isPlaying) toggleVideo();
+            videoTime = 0;
+            updateVideoUI();
+        }
+
+        function seekVideo(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+            videoTime = Math.floor(ratio * videoDuration);
+            updateVideoUI();
+        }
+
+        function changeSubLang(lang) {
+            currentSubLang = lang;
+            const btnEn = document.getElementById('lang-vi-en');
+            const btnZh = document.getElementById('lang-vi-zh');
+            if (lang === 'vi-en') {
+                btnEn.className = "px-3 py-1 rounded-full text-xs font-bold bg-hoian-gold text-hoian-wood transition-all";
+                btnZh.className = "px-3 py-1 rounded-full text-xs font-bold bg-black/50 text-white hover:bg-black/70 transition-all";
+            } else {
+                btnZh.className = "px-3 py-1 rounded-full text-xs font-bold bg-hoian-gold text-hoian-wood transition-all";
+                btnEn.className = "px-3 py-1 rounded-full text-xs font-bold bg-black/50 text-white hover:bg-black/70 transition-all";
+            }
+            updateVideoUI();
+        }
+
+        function toggleSubtitles() {
+            subtitlesEnabled = !subtitlesEnabled;
+            const box = document.getElementById('subtitle-box');
+            const btnText = document.getElementById('sub-btn-text');
+            if (subtitlesEnabled) {
+                box.classList.remove('opacity-0', 'pointer-events-none');
+                btnText.textContent = "Phụ Đề: BẬT";
+            } else {
+                box.classList.add('opacity-0', 'pointer-events-none');
+                btnText.textContent = "Phụ Đề: TẮT";
+            }
+        }
+
+        // -------------------- 5. MINI-GAME GHÉP CẶP DI SẢN HỘI AN --------------------
+        const heritageItems = [
+            { id: 'chuacau', icon: '🌉', name: 'Chùa Cầu' },
+            { id: 'denlong', icon: '🏮', name: 'Đèn Lồng Lụa' },
+            { id: 'caolau', icon: '🍜', name: 'Mì Cao Lầu' },
+            { id: 'hoadang', icon: '🪷', name: 'Hoa Đăng Sông Hoài' },
+            { id: 'thuyenthung', icon: '🚣', name: 'Thuyền Thúng' },
+            { id: 'gomthanhha', icon: '🏺', name: 'Gốm Thanh Hà' }
+        ];
+
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let score = 0;
+        let lockBoard = false;
+
+        function initMemoryGame() {
+            // Nhân đôi mảng để tạo 6 cặp (12 thẻ) và xáo trộn ngẫu nhiên
+            cards = [...heritageItems, ...heritageItems]
+                .sort(() => Math.random() - 0.5)
+                .map((item, index) => ({ ...item, uid: index, matched: false }));
+
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            score = 0;
+            lockBoard = false;
+
+            document.getElementById('game-score').textContent = score;
+            document.getElementById('game-moves').textContent = moves;
+            document.getElementById('game-matches').textContent = `0 / 6`;
+            document.getElementById('game-win-banner').classList.add('hidden');
+
+            const board = document.getElementById('game-board');
+            board.innerHTML = cards.map((card, idx) => `
+                <div onclick="flipCard(${idx})" id="card-${idx}" class="cursor-pointer h-28 sm:h-32 perspective-1000 select-none">
+                    <div id="card-inner-${idx}" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <!-- Mặt úp (Họa tiết Hội An) -->
+                        <div class="absolute inset-0 backface-hidden rounded-2xl bg-gradient-to-br from-hoian-wood to-hoian-woodLight border-2 border-hoian-gold flex flex-col items-center justify-center shadow-md hover:shadow-lg">
+                            <span class="text-hoian-gold font-serif text-2xl font-bold">燈</span>
+                            <span class="text-[10px] text-hoian-goldLight/70 uppercase tracking-widest mt-1">Hội An</span>
+                        </div>
+                        <!-- Mặt ngửa (Biểu tượng văn hóa) -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-hoian-goldLight border-2 border-hoian-red flex flex-col items-center justify-center p-2 text-center shadow-inner">
+                            <span class="text-3xl sm:text-4xl mb-1">${card.icon}</span>
+                            <span class="font-bold text-hoian-wood text-xs sm:text-sm leading-tight">${card.name}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function flipCard(idx) {
+            if (lockBoard) return;
+            const card = cards[idx];
+            if (card.matched || flippedCards.includes(idx)) return;
+
+            // Lật thẻ
+            document.getElementById(`card-inner-${idx}`).classList.add('rotate-y-180');
+            flippedCards.push(idx);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('game-moves').textContent = moves;
+                checkForMatch();
+            }
+        }
+
+        function checkForMatch() {
+            const [idx1, idx2] = flippedCards;
+            const isMatch = cards[idx1].id === cards[idx2].id;
+
+            if (isMatch) {
+                cards[idx1].matched = true;
+                cards[idx2].matched = true;
+                matchedPairs++;
+                score += 20;
+                document.getElementById('game-score').textContent = score;
+                document.getElementById('game-matches').textContent = `${matchedPairs} / 6`;
+                flippedCards = [];
+
+                if (matchedPairs === 6) {
+                    // Tính điểm thưởng dựa trên số lượt lật ít
+                    const bonus = Math.max(0, (18 - moves) * 5);
+                    score += bonus;
+                    document.getElementById('game-score').textContent = score;
+                    setTimeout(() => {
+                        document.getElementById('game-win-summary').textContent = 
+                            `Bạn đã hoàn thành trong ${moves} lượt lật và đạt tổng cộng ${score} điểm (bao gồm ${bonus} điểm thưởng tốc độ)!`;
+                        document.getElementById('game-win-banner').classList.remove('hidden');
+                        lucide.createIcons();
+                    }, 500);
+                }
+            } else {
+                lockBoard = true;
+                setTimeout(() => {
+                    document.getElementById(`card-inner-${idx1}`).classList.remove('rotate-y-180');
+                    document.getElementById(`card-inner-${idx2}`).classList.remove('rotate-y-180');
+                    flippedCards = [];
+                    lockBoard = false;
+                }, 900);
+            }
+        }
+
+        // -------------------- 6. GÓC THUYẾT TRÌNH TRỰC TIẾP (6 SLIDES) --------------------
+        const slidesData = [
+            {
+                badge: "SLIDE 01 • GIỚI THIỆU ĐỀ TÀI",
+                title: "Du Lịch Văn Hóa: Phố Cổ Hội An – Di Sản Vượt Thời Gian",
+                bullets: [
+                    "Mục tiêu dự án: Ứng dụng quy trình 7 bước AI & Truyền thông đa phương tiện để xây dựng chiến dịch quảng bá du lịch văn hóa chuyên nghiệp.",
+                    "Lý do chọn chủ đề: Phố cổ Hội An là Di sản Văn hóa Thế giới (UNESCO) hội tụ giá trị kiến trúc, làng nghề, ẩm thực và lễ hội đặc sắc.",
+                    "Đối tượng hướng tới: Du khách trẻ yêu thích trải nghiệm chiều sâu văn hóa và du khách quốc tế."
+                ],
+                highlight: "Thông điệp cốt lõi: 'Chạm vào di sản – Sống trọn từng khoảnh khắc phố Hoài'."
+            },
+            {
+                badge: "SLIDE 02 • QUY TRÌNH 7 BƯỚC THỰC HIỆN",
+                title: "Mô Hình Tích Hợp AI Trong Sản Xuất Nội Dung Số",
+                bullets: [
+                    "Giai đoạn Tiền kỳ (Bước 1–2): AI biên soạn lịch trình 4N3Đ chuẩn xác & tạo bộ tư liệu hình ảnh nghệ thuật đa phong cách.",
+                    "Giai đoạn Thiết kế & Đa phương tiện (Bước 3–4): Thiết kế 3 Poster quảng bá chuyên đề & dựng video ngắn kèm phụ đề song ngữ Việt – Anh – Trung.",
+                    "Giai đoạn Tương tác & Báo cáo (Bước 5–7): Tích hợp toàn diện lên Website, bổ sung Mini-game giữ chân người dùng và Slide thuyết trình."
+                ],
+                highlight: "Hiệu quả: Rút ngắn 70% thời gian sản xuất nhưng vẫn đảm bảo tính thẩm mỹ và bản sắc văn hóa."
+            },
+            {
+                badge: "SLIDE 03 • ĐIỂM NHẤN NỘI DUNG VĂN HÓA (4N3Đ)",
+                title: "Hành Trình Trải Nghiệm Đa Giác Quan Tại Hội An",
+                bullets: [
+                    "Thị giác: Kiến trúc tường vàng, mái ngói âm dương tại Chùa Cầu, Hội quán Phúc Kiến và không gian đèn lồng lung linh.",
+                    "Xúc giác: Tự tay làm đèn lồng tre lụa, xoay bàn gốm Thanh Hà và chèo thuyền thúng rừng dừa Bảy Mẫu.",
+                    "Vị giác & Thính giác: Thưởng thức Cao lầu, rau Trà Quế và lắng nghe nghệ thuật hát Bài Chòi dân gian."
+                ],
+                highlight: "Lịch trình cân bằng giữa tham quan di tích tĩnh và hoạt động trải nghiệm cộng đồng động."
+            },
+            {
+                badge: "SLIDE 04 • CHIẾN LƯỢC THỊ GIÁC & ĐA PHƯƠNG TIỆN",
+                title: "Ngôn Ngữ Thiết Kế Bản Sắc & Video Song Ngữ",
+                bullets: [
+                    "Bảng màu nhận diện: Vàng nghệ (#E5A93C) của tường cổ, Nâu gỗ (#3E2723) của nhà rường và Đỏ thẫm (#B71C1C) của đèn lồng.",
+                    "Bộ 3 Poster quảng bá: Phân chia rõ 3 trụ cột (Kiến trúc – Lễ hội – Ẩm thực) giúp truyền thông đa kênh trên mạng xã hội.",
+                    "Video ngắn & Phụ đề: Tối ưu cho định dạng Reels/TikTok, hỗ trợ chuyển đổi phụ đề Anh/Trung ngay trên trình phát."
+                ],
+                highlight: "Tính nhất quán cao giữa ấn phẩm tĩnh (Poster) và ấn phẩm động (Video & Web)."
+            },
+            {
+                badge: "SLIDE 05 • GIẢI PHÁP TĂNG TƯƠNG TÁC NGƯỜI DÙNG",
+                title: "Gamification: Trò Chơi 'Giải Mã Di Sản Hội An'",
+                bullets: [
+                    "Ứng dụng cơ chế trò chơi hóa (Gamification) ngay trên website quảng bá du lịch.",
+                    "Giúp người xem ghi nhớ tự nhiên 6 biểu tượng văn hóa cốt lõi của Hội An thông qua thao tác lật thẻ trực quan.",
+                    "Hệ thống tính điểm và thưởng tốc độ kích thích người dùng chia sẻ kết quả và khám phá sâu hơn nội dung website."
+                ],
+                highlight: "Biến người xem thụ động thành người khám phá chủ động."
+            },
+            {
+                badge: "SLIDE 06 • TỔNG KẾT & CẢM ƠN",
+                title: "Kết Luận & Hướng Phát Triển Dự Án",
+                bullets: [
+                    "Hoàn thành trọn vẹn 7 bước thực hành từ ý tưởng văn bản AI đến sản phẩm website đa phương tiện hoàn chỉnh.",
+                    "Hướng mở rộng: Tích hợp bản đồ số 360 độ thực tế ảo (VR) tham quan Chùa Cầu và hệ thống đặt tour tự động.",
+                    "Xin chân thành cảm ơn Giảng viên và các bạn đã lắng nghe phần trình bày!"
+                ],
+                highlight: "Mời thầy cô và các bạn trực tiếp trải nghiệm các tính năng trên trang web!"
+            }
+        ];
+
+        let currentSlide = 0;
+
+        function renderSlide() {
+            const slide = slidesData[currentSlide];
+            document.getElementById('slide-counter').textContent = `Slide ${currentSlide + 1} / ${slidesData.length}`;
+            
+            const content = document.getElementById('slide-content');
+            content.innerHTML = `
+                <div class="max-w-4xl mx-auto w-full space-y-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-hoian-red text-white text-xs font-bold tracking-wider">
+                        ${slide.badge}
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-4xl font-bold text-hoian-wood leading-tight">
+                        ${slide.title}
+                    </h3>
+                    <ul class="space-y-3.5 text-sm sm:text-lg text-hoian-woodLight">
+                        ${slide.bullets.map(b => `
+                            <li class="flex items-start gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-hoian-gold mt-2 shrink-0"></span>
+                                <span>${b}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <div class="p-4 rounded-2xl bg-hoian-goldLight border-l-4 border-hoian-red text-hoian-wood font-semibold text-sm sm:text-base">
+                        ${slide.highlight}
+                    </div>
+                </div>
+            `;
+
+            // Render dots
+            const dots = document.getElementById('slide-dots');
+            dots.innerHTML = slidesData.map((_, idx) => `
+                <button onclick="goToSlide(${idx})" class="h-2.5 rounded-full transition-all ${
+                    idx === currentSlide ? 'w-8 bg-hoian-red' : 'w-2.5 bg-hoian-wood/30 hover:bg-hoian-wood/60'
+                }" title="Slide ${idx + 1}"></button>
+            `).join('');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slidesData.length;
+            renderSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slidesData.length) % slidesData.length;
+            renderSlide();
+        }
+
+        function goToSlide(idx) {
+            currentSlide = idx;
+            renderSlide();
+        }
+
+        // Hỗ trợ phím mũi tên chuyển Slide khi đang xem khu vực thuyết trình
+        document.addEventListener('keydown', (e) => {
+            const rect = document.getElementById('thuyet-trinh').getBoundingClientRect();
+            const isInView = rect.top < window.innerHeight && rect.bottom > 0;
+            if (isInView) {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            }
+        });
+
+        // Khởi chạy tất cả thành phần khi trang tải xong
+        window.onload = function() {
+            renderSteps();
+            switchDay(1);
+            updateVideoUI();
+            initMemoryGame();
+            renderSlide();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
